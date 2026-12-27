@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinical tools | CrCl, Vancomycin, Tazo</title>
-<meta name="description" content="รวมลิงก์สำหรับคำนวณ CrCl และ vancomycin AUC พร้อมตารางขนาดยา piperacillin/tazobactam จาก MDCalc, ClinCalc และ UCSF">
+<meta name="description" content="เครื่องมือรุ่นทดลองสำหรับผู้ใหญ่ คำนวณ CrCl และ vancomycin AUC24 พร้อมดูขนาดยา piperacillin/tazobactam ตาม CrCl">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://nopparutmd.github.io/tools.html">
 <meta property="og:title" content="Clinical tools | CrCl, Vancomycin, Tazo">
-<meta property="og:description" content="รวมลิงก์สำหรับคำนวณ CrCl และ vancomycin AUC พร้อมตารางขนาดยา piperacillin/tazobactam จาก MDCalc, ClinCalc และ UCSF">
+<meta property="og:description" content="เครื่องมือรุ่นทดลองสำหรับผู้ใหญ่ คำนวณ CrCl และ vancomycin AUC24 พร้อมดูขนาดยา piperacillin/tazobactam ตาม CrCl">
 <meta property="og:url" content="https://nopparutmd.github.io/tools.html">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{
@@ -43,7 +44,7 @@ setTheme(readTheme());
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans Thai",Tahoma,sans-serif}
 .shell{width:min(680px,88%);margin:clamp(24px,6vh,70px) auto 56px}
-header,.row,.links,.pages{display:flex;align-items:center}
+header,.pages{display:flex;align-items:center}
 header{justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
 .pages{gap:28px;font-size:15px}
 .pages a{display:flex;align-items:center;height:54px;position:relative;color:var(--muted)}
@@ -51,59 +52,94 @@ header{justify-content:space-between;gap:16px;border-bottom:1px solid var(--line
 .pages a[aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
 .pages a:hover{color:var(--link)}
 main{padding-top:clamp(34px,6vh,64px)}
-h1[lang=th]{letter-spacing:-.35px;font-size:30px;line-height:1.4}
-.english{margin-top:3px;font-size:18px;color:var(--muted);letter-spacing:-.25px}
-.education{margin:22px 0 5px;font-size:16px;line-height:1.7}
-.links{flex-wrap:wrap}
-.links a{display:flex;gap:4px;align-items:center}
-.links .out{width:13px;height:13px}
-.title{font-weight:500}
-#papers{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:0}
-
 h1,h2,p{margin:0}
 h1{font-size:27px;letter-spacing:-.9px;line-height:1.3;font-weight:600}
 a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-button{width:40px;height:40px;display:grid;place-items:center;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer;margin-right:-9px}
-button:hover{background:var(--wash);color:var(--text)}
+#mode{width:40px;height:40px;display:grid;place-items:center;color:var(--muted);background:none;border:0;border-radius:50%;cursor:pointer;margin-right:-9px}
+#mode:hover{background:var(--wash);color:var(--text)}
 #sun,[data-theme=dark] #moon{display:none}
 [data-theme=dark] #sun{display:block}
-.tools{margin-top:22px;border-top:1px solid var(--line)}
-.row{gap:16px;padding:20px 0;border-bottom:1px solid var(--line);position:relative}
-.row b{font-size:19px;letter-spacing:-.4px;font-weight:600}
-.row small{display:block;font-size:14px;color:var(--muted);margin-top:1px}
-.source{font-size:14px;margin-left:auto;color:var(--muted)}
-.out{color:var(--link);flex-shrink:0;width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.row:hover b,.paper:hover .title,.links a:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
-.note{font-size:13px;color:var(--muted);margin:13px 0 0}
-section{margin-top:clamp(32px,5vh,52px)}
-h2{font-size:18px;letter-spacing:-.4px;font-weight:600;margin-bottom:10px}
-.paper{display:grid;grid-template-columns:45px 1fr 17px;gap:14px;align-items:baseline;padding:17px 0;line-height:1.5;border-bottom:1px solid var(--line)}
-time,.journal{color:var(--muted);font-size:14px}
-.paper .out{width:14px;height:14px;align-self:start;margin-top:5px}
-.journal{display:block;margin-top:2px;font-size:13px}
-.links{gap:20px;font-size:14px}
-.links a{color:var(--link);padding:9px 0}
+:root{--btn:#2257ac;--ink:#fff;--warning:#994705;--border:#cbd0d6;--tint:#f9eedf}
+:root[data-theme=dark]{--btn:#9ac1ff;--ink:#10213f;--warning:#ffcb92;--border:#494d53;--tint:#34281d}
+[hidden]{display:none!important}
+main{padding-top:clamp(26px,4vh,44px)}
+.bar,.actions,.tools,.pair,#clear{display:flex;align-items:center}
+.bar{gap:12px;flex-wrap:wrap}
+.badge{background:var(--tint);color:var(--warning);font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px}
+input,button,select,textarea{font:inherit;color:inherit;margin:0;min-width:0}
+button{cursor:pointer;background:none;border:0;padding:0}
+#clear,.text{color:var(--link);font-size:14px;min-height:40px}
+#clear{gap:6px;margin-left:auto;color:var(--muted)}
+#clear:hover,.text:hover,.guide a:hover{text-decoration:underline;text-underline-offset:4px}
+.tools{margin:24px 0 0;border-radius:11px;background:var(--wash);padding:4px;gap:4px}
+.tools a{flex:1;text-align:center;line-height:40px;color:var(--muted);font-weight:500;font-size:15px;border-radius:8px}
+.tools a:hover{color:var(--text)}
+.tools a[aria-current]{color:var(--link);background:var(--bg);font-weight:600;box-shadow:0 1px 3px #0002}
+.check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;line-height:1.6;margin:17px 0 0;font-weight:400}
+input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--btn);margin-top:2px;cursor:pointer}
+.scope{padding:0 0 19px;border-bottom:1px solid var(--line);margin:19px 0 22px}
+h2{font-size:21px;letter-spacing:-.55px;font-weight:600;line-height:1.35}
+.sub,.hint,.guide,.privacy,#status,.minor{font-size:14px;color:var(--muted);line-height:1.65}
+.sub{margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:20px 0 0}
+.grid.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.samples{padding-top:17px;border-top:1px solid var(--line)}
+label{display:block;font-size:15px;font-weight:500}
+small{font-size:13px;font-weight:400;color:var(--muted)}
+input:not([type=checkbox]),select,textarea{display:block;font-size:16px;font-weight:400;width:100%;height:45px;line-height:1.4;margin-top:6px;border:1px solid var(--border);padding:8px 11px;background:var(--bg);border-radius:8px;font-variant-numeric:tabular-nums}
+select{padding-right:4px;cursor:pointer}
+textarea{height:auto}
+input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+input[readonly]{background:var(--wash);color:var(--link)}
+input::placeholder{color:var(--muted);opacity:.85;font-size:14px}
+.pair select{max-width:101px;border-top-left-radius:0;border-bottom-left-radius:0;background-color:var(--wash);font-size:14px}
+.pair input{border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.hint{font-size:13px;margin-top:10px}
+.protocol{margin-top:16px}
+#extended{margin-top:12px;font-size:14px;line-height:1.65;padding:1px 14px 13px;border-radius:8px;background:var(--wash)}
+#extended p{margin-top:10px}
+#extended .check{margin-top:10px}
+.go{width:100%;display:block;font-weight:600;margin-top:20px;background:var(--btn);color:var(--ink);border-radius:8px;padding:11px 18px;letter-spacing:.05px}
+.go:hover{filter:brightness(1.08)}
+#result,#error{margin-top:18px;padding:16px 19px;background:var(--wash);border-radius:10px;line-height:1.65;scroll-margin:15px;font-variant-numeric:tabular-nums}
+#result:focus,#error:focus{outline:none}
+#error{color:var(--warning);background:var(--tint);font-size:15px}
+#resultText{overflow-wrap:anywhere;font-size:15px}
+#resultText p+p{margin-top:4px}
+#resultText .primary{font-size:23px;line-height:1.4;letter-spacing:-.4px;font-weight:600;color:var(--link)}
+#resultText .warning{color:var(--warning);font-size:14px}
+.actions{gap:18px;justify-content:space-between;border-top:1px solid var(--border);margin-top:13px;padding-top:4px;margin-bottom:-8px}
+#copy{margin-left:auto}
+#status:not(:empty){margin-top:10px}
+.guide{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+details{margin-top:8px}
+summary{line-height:2.7;font-size:14px;font-weight:500;color:var(--text);cursor:pointer}
+details p{margin:6px 0 10px;font-size:14px;overflow-wrap:anywhere}
+.guide a{color:var(--link)}
+.privacy{font-size:12px;margin-top:10px}
 @media(max-width:560px){
-.shell{width:89%;margin:9px auto 32px}
-main{padding-top:30px}
-h1[lang=th]{font-size:25px}
-.english{font-size:16px}
-.education{margin-top:16px;font-size:15px}
-#papers{padding-bottom:10px}
-.links{gap:16px}
-.pages{font-size:15px;gap:24px}
-h1{font-size:24px}
-.tools{margin-top:13px}
-.row{display:grid;grid-template-columns:1fr auto 14px;column-gap:9px;row-gap:2px;padding:15px 0}
-.row div{display:contents}
-.row b{font-size:17px}.row small{grid-area:2/1/3/4;line-height:1.45;font-size:13px}
-.row .source{font-size:13px}.row .out{width:14px}
-.note{font-size:12px}
-section{margin-top:35px}
-.paper{grid-template-columns:36px 1fr 14px;gap:10px;font-size:15px;padding:14px 0}
-h2{margin-bottom:6px}
-time{font-size:13px}
+  .shell{width:90%;margin:9px auto 32px}
+  .pages{gap:24px}main{padding-top:22px}
+  h1{font-size:23px}.bar{gap:8px}.badge{padding:2px 6px}
+  .tools{margin-top:17px;gap:2px}.tools a{font-size:14px}.tools a:nth-child(2){flex:1.36}
+  #clear{font-size:13px;gap:4px}
+  .scope{margin:15px 0 17px;padding-bottom:15px}
+  h2{font-size:20px}.sub{font-size:13px}
+  .grid{gap:13px 12px;margin-top:16px}
+  label{font-size:14px}small{font-size:12px}
+  input:not([type=checkbox]),select{padding-left:8px}
+  .pair select{max-width:86px;font-size:13px;padding-left:4px}
+  #calc [data-page=crcl] .grid>:nth-child(n+5),#calc [data-page=tazo] .grid>*{grid-column:1/-1}
+  .grid.triple{grid-template-columns:1fr 1fr}.grid.triple label:first-child{grid-column:1/-1}
+  .samples{grid-template-columns:1fr 1.75fr;padding-top:13px}
+  .hint{line-height:1.55}.check{font-size:13px}
+  .go{margin-top:16px}.guide{margin-top:18px}
+  #result,#error{padding:14px}#resultText .primary{font-size:21px}
+}
+@media(max-width:359px){
+  .bar h1{font-size:20px}.bar{gap:6px}#clear svg{display:none}.tools a{font-size:13px}
+  #heightLabel small{font-size:11px}.samples label{font-size:13px}
 }
 </style>
 </head>
@@ -122,14 +158,108 @@ time{font-size:13px}
 </button>
 </header>
 <main>
-<h1 lang="en">Clinical tools</h1>
-<nav class="tools" aria-label="เครื่องมือทางคลินิก">
-<a class="row" href="https://www.mdcalc.com/calc/43/creatinine-clearance-cockcroft-gault-equation" target="_blank" rel="noopener noreferrer"><div><b>CrCl</b><small>Cockcroft–Gault · ใช้เมื่อการทำงานของไตคงที่</small></div><span class="source">MDCalc</span><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-<a class="row" href="https://clincalc.com/vancomycin/" target="_blank" rel="noopener noreferrer"><div><b>Vancomycin</b><small>คำนวณ AUC ในผู้ใหญ่</small></div><span class="source">ClinCalc</span><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-<a class="row" href="https://idmp.ucsf.edu/content/piperacillin-tazobactam-zosyn" target="_blank" rel="noopener noreferrer"><div><b>Tazo</b><small>Piperacillin/tazobactam · ขนาดยาตาม CrCl และวิธีให้ยา</small></div><span class="source">UCSF</span><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<div class="bar">
+  <h1 lang="en">Clinical tools</h1>
+  <span class="badge">รุ่นทดลอง</span>
+  <button type="button" id="clear" title="ล้างทุกช่องทั้งสามเครื่องมือ"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3.5 8a7 7 0 1 1 1 6"/></svg>ล้างทั้งหมด</button>
+</div>
+<noscript>เปิด JavaScript เพื่อคำนวณในเบราว์เซอร์</noscript>
+<nav class="tools" aria-label="เลือกเครื่องมือ">
+  <a href="#crcl" aria-current="page">CrCl</a>
+  <a href="#vanco">Vancomycin</a>
+  <a href="#tazo">Tazo</a>
 </nav>
-<p class="note">กรณี AKI หรือฟอกไต ให้ตรวจข้อจำกัดของเครื่องมือและแนวทางของโรงพยาบาลก่อนใช้</p>
+<form id="calc" autocomplete="off" novalidate>
+<label class="check scope"><input type="checkbox" id="adult"><span>อายุ ≥ 18 ปี ไตคงที่ ไม่มี AKI ไม่ได้รับการบำบัดทดแทนไต และไม่ตั้งครรภ์</span></label>
+<div data-page="crcl">
+  <h2>Creatinine clearance</h2>
+  <p class="sub">Cockcroft–Gault · ผลเป็น mL/min</p>
+  <div class="grid">
+    <label>อายุ <small>ปี</small><input id="age" inputmode="numeric" maxlength="3"></label>
+    <label>เพศในสมการ<select id="sex"><option value="">เลือกเพศ</option><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
+    <label>น้ำหนักจริง <small>kg</small><input id="weight" inputmode="decimal"></label>
+    <label><span id="heightLabel">ส่วนสูง <small>cm · ไม่บังคับ</small></span><input id="height" inputmode="decimal"></label>
+    <div><label for="scr">Serum creatinine</label><div class="pair"><input id="scr" inputmode="decimal"><select id="unit" aria-label="หน่วย SCr"><option value="mg">mg/dL</option><option value="umol">µmol/L</option></select></div></div>
+    <label>น้ำหนักที่ใช้คำนวณ<select id="basis"><option value="actual">น้ำหนักจริง</option><option value="ideal">Ideal BW (Devine)</option><option value="adjusted">Adjusted BW (40%)</option></select></label>
+  </div>
+  <p class="hint">เลือกน้ำหนักตามแนวทางของยาที่ใช้ หากเลือก IBW หรือ AdjBW ต้องใส่ส่วนสูง</p>
+  <button class="go" type="submit">คำนวณ CrCl</button>
+</div>
+<div data-page="vanco" hidden>
+  <h2>Vancomycin AUC24</h2>
+  <p class="sub">Intermittent IV · ใช้ระดับยา 2 จุดในรอบเดียวกันเมื่อถึง steady state</p>
+  <div class="grid triple">
+    <label>ขนาดต่อครั้ง <small>mg</small><input id="dose" inputmode="decimal"></label>
+    <label>ให้ยาทุก <small>ชั่วโมง</small><select id="interval"><option value="">เลือกช่วง</option><option>6</option><option>8</option><option>12</option><option>24</option></select></label>
+    <label>หยดนาน <small>นาที</small><input id="minutes" inputmode="decimal"></label>
+  </div>
+  <div class="grid samples">
+    <label>C1 <small>mg/L</small><input id="c1" inputmode="decimal"></label>
+    <label>เจาะหลังหยดยาจบ <small>นาที</small><input id="after" inputmode="decimal" placeholder="60–120"></label>
+    <label>C2 <small>mg/L</small><input id="c2" inputmode="decimal"></label>
+    <label>เจาะก่อนโดสถัดไป <small>นาที</small><input id="before" inputmode="decimal" placeholder="0–30"></label>
+  </div>
+  <p class="hint">ใช้เวลาเจาะจริง ห่างกันอย่างน้อย 4 ชั่วโมง ค่า 0 นาทีหมายถึงเจาะทันทีก่อนเริ่มยา</p>
+  <label class="check"><input type="checkbox" id="steady"><span>ยาถึง steady state แล้ว ขนาด ระยะหยด และช่วงห่างคงที่ ไม่มีขาดหรือเลื่อนโดส ทั้งสองตัวอย่างอยู่ในรอบเดียวกันและไม่ได้ให้ยาแทรก</span></label>
+  <button class="go" type="submit">คำนวณ AUC24</button>
+</div>
+<div data-page="tazo" hidden>
+  <h2>Piperacillin/tazobactam</h2>
+  <p class="sub">ขนาดยารวมของตัวยาทั้งสองต่อครั้งตาม CrCl · ใช้เมื่อเลือกยานี้แล้ว</p>
+  <div class="grid">
+    <div><label for="renal">CrCl <small>mL/min</small></label><input id="renal" inputmode="decimal" placeholder="กรอกเองหรือใช้ผล CrCl"><button id="manual" hidden type="button" class="text">เปลี่ยนเป็นกรอกเอง</button></div>
+    <label>ข้อบ่งใช้<select id="indication"><option value="">เลือกข้อบ่งใช้</option><option value="hap">ปอดอักเสบที่เกิดในโรงพยาบาล (HAP/VAP)</option><option value="other">ข้อบ่งใช้อื่นตามฉลาก</option></select></label>
+  </div>
+  <p id="source" class="hint"></p>
+  <label class="protocol">วิธีให้ยาทางหลอดเลือดดำ<select id="protocol"><option value="">เลือกวิธีให้ยา</option><option value="standard">30 นาที · US ZOSYN</option><option value="extended">4 ชั่วโมง · UCSF เฉพาะเริ่มยาใหม่</option></select></label>
+  <div id="extended" hidden>
+    <p>ใช้เฉพาะผู้ป่วยในที่ CrCl &gt; 20 mL/min มีเส้น IV เพียงพอ ไม่มี cystic fibrosis และไม่ได้อยู่ใน ER, OR, บริเวณทำหัตถการหรือห้องพักฟื้น</p>
+    <p>งดใช้ถ้าพบเชื้อแกรมลบที่ไวปานกลางหรือดื้อยานี้ (I/R) ทั้งการติดเชื้อและ colonization ภายใน 60 วัน</p>
+    <label class="check"><input type="checkbox" id="newStart"><span>เข้าเกณฑ์ข้างต้น เริ่มยานี้ครั้งแรกในคอร์ส ยังไม่ได้รับ loading dose และไม่ได้รับยานี้ใน 6 ชั่วโมงที่ผ่านมา</span></label>
+  </div>
+  <label class="check"><input type="checkbox" id="review"><span>ทบทวนข้อบ่งใช้ ประวัติแพ้ยาและข้อห้ามใช้แล้ว ตรวจชนิดน้ำหนักและยืนยันว่าใช้ CrCl ในหน่วย mL/min</span></label>
+  <button class="go" type="submit">ดูขนาดยาตาม CrCl</button>
+</div>
+</form>
+<p role="alert" id="error" hidden tabindex="-1"></p>
+<div id="result" tabindex="-1" hidden>
+  <div id="resultText" aria-live="polite"></div>
+  <div class="actions">
+    <button id="transfer" class="text" type="button">ใช้ค่านี้ใน Tazo →</button>
+    <button id="copy" class="text" type="button">คัดลอกสรุป</button>
+  </div>
+  <textarea aria-label="ข้อความสำหรับคัดลอก" hidden readonly id="manualCopy" rows="5"></textarea>
+</div>
+<p id="status" role="status"></p>
+<div class="guide">
+  <p>รุ่นทดลองสำหรับบุคลากรทางการแพทย์ ยังไม่ผ่านการรับรองทางคลินิก ควรตรวจผลกับแหล่งอ้างอิงและแนวทางของโรงพยาบาลก่อนใช้ทุกครั้ง</p>
+  <details data-info="crcl">
+    <summary>สูตรและข้อจำกัดของ CrCl</summary>
+    <p>CrCl = (140 − อายุ) × น้ำหนักที่เลือก (kg) ÷ (72 × SCr ใน mg/dL) คูณ 0.85 สำหรับเพศหญิง แปลง SCr จาก µmol/L โดยหาร 88.4 และใช้ค่าจริงตลอดการคำนวณ</p>
+    <p>Devine IBW = 50 kg (ชาย) หรือ 45.5 kg (หญิง) บวก 2.3 kg ต่อนิ้วที่เกิน 5 ฟุต หน้านี้ใช้เมื่อสูง ≥ 152.4 cm เท่านั้น ส่วน AdjBW = IBW + 0.4 × (น้ำหนักจริง − IBW)</p>
+    <p>ผลอาจคลาดเคลื่อนเมื่อมวลกล้ามเนื้อน้อย บวมน้ำ ตัดแขนขา หรือมีน้ำหนักสุดขั้ว หากค่าอยู่ใกล้เกณฑ์ปรับยา ให้ทบทวนวิธีประเมินการทำงานของไตกับเภสัชกร</p>
+    <p><a href="https://clincalc.com/Kinetics/CrCl.aspx">Cockcroft–Gault ↗</a> · <a href="https://clincalc.com/kinetics/IdealBW.aspx">น้ำหนักที่ใช้ ↗</a> · <a href="https://www.sps.nhs.uk/articles/calculating-kidney-function/">NHS SPS ↗</a></p>
+  </details>
+  <details data-info="vanco" hidden>
+    <summary>วิธีประมาณ AUC24 และข้อจำกัด</summary>
+    <p>ใช้แบบจำลอง one compartment และ first-order elimination ที่ steady state การคำนวณนี้ใช้ติดตามการได้รับยา ไม่ใช้เลือกขนาดยาเริ่มต้นหรือแนะนำการปรับขนาดยาอัตโนมัติ</p>
+    <p>กำหนด T เป็นเวลาหยด และ τ เป็นช่วงห่างระหว่างเริ่มโดส หน่วยชั่วโมง t1 = T + นาทีหลังหยดยาจบ ÷ 60 และ t2 = τ − นาทีก่อนโดสถัดไป ÷ 60</p>
+    <p>k = ln(C1/C2) ÷ (t2 − t1) และ Cmax = C1 × exp[k × (t1 − T)]</p>
+    <p>CL = ขนาดต่อครั้ง ÷ (T × Cmax) × (1 − exp[−kT]) ÷ (1 − exp[−kτ]) จากนั้น AUC24 = (24 ÷ τ) × ขนาดต่อครั้ง ÷ CL</p>
+    <p>หน้านี้รับเฉพาะ 100–4,000 mg ต่อครั้ง หยดอย่างน้อย 60 นาที ค่า C1 และ C2 มากกว่า 0 ถึง 200 mg/L ช่วงเวลาเป็นข้อจำกัดของรุ่นทดลอง ห้ามปรับเวลาเจาะให้พอดีช่องกรอก</p>
+    <p><a href="https://www.idsociety.org/practice-guideline/vancomycin/">แนวทางปี 2020 ↗</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8518113/">สมการ PK ↗</a> · <a href="https://clincalc.com/vancomycin/">ClinCalc ↗</a></p>
+  </details>
+  <details data-info="tazo" hidden>
+    <summary>แหล่งอ้างอิงและข้อจำกัดของ Tazo</summary>
+    <p>30 นาที ใช้ฉลากสหรัฐฯ ตาราง 1 ช่วง 20–40 รวมทั้ง 20 และ 40 mL/min เลือกแถวตามข้อบ่งใช้และการทำงานของไต</p>
+    <p>4 ชั่วโมง ใช้ UCSF เฉพาะการเริ่มคอร์สใหม่ที่เข้าเกณฑ์ข้างต้น รุ่นนี้ไม่รองรับการเปลี่ยนวิธีหยดยาระหว่างคอร์สหรือ CrCl ≤ 20 mL/min ในโหมดนี้</p>
+    <p>ตรวจความไวของเชื้อ ทางเลือกยา ยาร่วม และข้อกำหนดของโรงพยาบาลแยกต่างหาก โดยเฉพาะปอดอักเสบที่เกิดในโรงพยาบาล (HAP/VAP)</p>
+    <p><a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8db6bd91-2106-4bfd-8cc8-38aaf1e18d17">US ZOSYN §2.4 ↗</a> · <a href="https://idmp.ucsf.edu/piptazoextendedinfusion">UCSF §§IV–VI ↗</a></p>
+  </details>
+  <p class="privacy">คำนวณในเบราว์เซอร์ ข้อมูลที่กรอกไม่ถูกส่งไปเซิร์ฟเวอร์ กดล้างทั้งหมดก่อนเปลี่ยนผู้ป่วย</p>
+</div>
 </main>
+
 </div>
 <script>
 const mode = document.getElementById('mode');
@@ -142,6 +272,318 @@ mode.addEventListener('click', () => {
 window.addEventListener('pageshow', e => { if (e.persisted) setTheme(readTheme()) });
 window.addEventListener('storage', e => { if (e.key === themeKey) setTheme(readTheme()) });
 pref.addEventListener?.('change', () => setTheme(readTheme()));
+</script>
+<script>
+(() => {
+'use strict';
+// Limits below are application input checks, not clinical reference ranges.
+function crcl({age,sex,weight,height,scr,unit,basis} = {}) {
+  if (!Number.isInteger(age) || age<18 || age>120) throw Error('กรอกอายุเต็มปี 18–120 ปี');
+  if (sex!=='M' && sex!=='F') throw Error('เลือกเพศที่ใช้ในสมการ');
+  if (!Number.isFinite(weight) || weight<20 || weight>350) throw Error('ตรวจน้ำหนักจริง เครื่องมือนี้รองรับ 20–350 kg');
+  if (unit!=='mg' && unit!=='umol') throw Error('เลือกหน่วย SCr');
+  const mg=unit==='mg' ? scr : scr/88.4;
+  if (!Number.isFinite(scr) || mg<0.1 || mg>30) throw Error('ตรวจค่าและหน่วย SCr เครื่องมือนี้รองรับ 0.1–30 mg/dL หรือ 8.84–2,652 µmol/L');
+  if (height!=null && (!Number.isFinite(height) || height<100 || height>240)) throw Error('ตรวจส่วนสูง เครื่องมือนี้รองรับ 100–240 cm');
+  if (!['actual','ideal','adjusted'].includes(basis)) throw Error('เลือกชนิดน้ำหนักที่ใช้คำนวณ');
+  if (basis!=='actual' && !(height>=152.4)) throw Error('การใช้ IBW และ AdjBW ในหน้านี้ต้องมีส่วนสูงตั้งแต่ 152.4 cm');
+  const bmi=height==null ? null : weight*10000/(height**2);
+  const ibw=height>=152.4 ? (sex==='M'?50:45.5)+2.3*((height-152.4)/2.54) : null;
+  const adj=ibw==null ? null : ibw+0.4*(weight-ibw);
+  const kg={actual:weight,ideal:ibw,adjusted:adj}[basis];
+  const raw=(140-age)*kg*(sex==='F'?0.85:1)/(72*mg);
+  // Correct binary representation noise at exact cutoffs, not clinical rounding.
+  const edge=[20,40].find(n=>Math.abs(n-raw)<=n*Number.EPSILON*4);
+  return {crcl:edge??raw,kg,mg,ibw,adj,bmi};
+}
+function numberInput(value) {
+  if (typeof value!=='string' || !/^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(value.trim())) return NaN;
+  return Number(value.trim());
+}
+function crText(n) {
+  for (const threshold of [20,40]) {
+    if (n!==threshold && Number(n.toFixed(2))===threshold) return (n<threshold?'< ':'> ')+threshold+' (ใกล้จุดตัด)';
+  }
+  return n<0.01 ? '< 0.01' : n.toFixed(2);
+}
+function fromSamples({dose,interval,minutes,c1,c2,after,before}) {
+  if (!Number.isFinite(after) || after<60 || after>120) throw Error('กรอกเวลาเจาะ C1 หลังหยดยาจบ 60–120 นาที');
+  if (!Number.isFinite(before) || before<0 || before>30) throw Error('กรอกเวลาเจาะ C2 ก่อนโดสถัดไป 0–30 นาที');
+  return {dose,interval,infusion:minutes/60,c1,c2,t1:(minutes+after)/60,t2:interval-before/60};
+}
+
+// Adult steady-state intermittent IV only. The caller must confirm stable
+// renal function, no RRT, identical regular infusions and same-interval draws.
+// D (mg), C1/C2 (mg/L), all times in hours from the START of the indexed dose.
+// Method: ASHP/IDSA 2020 table 2, 8a. First-order one-compartment equations:
+// https://pmc.ncbi.nlm.nih.gov/articles/PMC8518113/ eq. 1-3
+// https://pmc.ncbi.nlm.nih.gov/articles/PMC9926295/ eq. 1-2
+// Sampling and numeric bounds below define this tool, not dosing advice.
+function vanco(input) {
+  const { dose, interval, infusion, t1, t2, c1, c2 } = input || {};
+  if (![dose, interval, infusion, t1, t2, c1, c2].every(Number.isFinite))
+    throw new Error('กรอกขนาดยา เวลา และระดับยาทั้งสองครั้งให้ครบเป็นตัวเลข');
+  if (dose < 100 || dose > 4000)
+    throw new Error('ตรวจหน่วยยา เครื่องมือนี้รองรับ 100–4,000 mg ต่อครั้ง');
+  if (![6, 8, 12, 24].includes(interval))
+    throw new Error('เครื่องมือนี้รองรับการให้ยาทุก 6, 8, 12 หรือ 24 ชั่วโมง');
+  if (infusion < 1 || infusion >= interval)
+    throw new Error('ระยะเวลาหยดยาต้องไม่น้อยกว่า 1 ชั่วโมง และสั้นกว่าช่วงห่างระหว่างโดส');
+  if (t1 < infusion + 1 - 1e-9 || t1 > infusion + 2 + 1e-9)
+    throw new Error('เจาะ C1 หลังหยดยาเสร็จ 1–2 ชั่วโมง โดยกรอกเวลานับจากหยดยาจบ');
+  if (t2 < interval - 0.5 || t2 > interval)
+    throw new Error('เจาะ C2 ภายใน 30 นาทีก่อนโดสถัดไป โดยต้องยังไม่ได้เริ่มให้โดสนั้น');
+  if (t2 - t1 < 4 - 1e-9)
+    throw new Error('ต้องเจาะ C2 หลัง C1 อย่างน้อย 4 ชั่วโมงในรอบยาเดียวกัน');
+  if (c1 <= 0 || c2 <= 0 || c1 > 200 || c2 > 200)
+    throw new Error('ตรวจหน่วยระดับยา เครื่องมือนี้รองรับค่ามากกว่า 0 ถึง 200 mg/L');
+  if (c1 <= c2)
+    throw new Error('C1 ต้องสูงกว่า C2 ตรวจเวลาเจาะ ผลระดับยา และประวัติการให้ยาอีกครั้ง');
+
+  const k = Math.log(c1 / c2) / (t2 - t1); // 1/h
+  const halfLife = Math.LN2 / k; // h
+  const peak = c1 * Math.exp(k * (t1 - infusion)); // fitted end of infusion, mg/L
+  const trough = c2 * Math.exp(-k * (interval - t2)); // immediately before next dose, mg/L
+  // Solve the steady-state IV infusion equation for clearance. expm1 avoids
+  // catastrophic cancellation when k is small. AUC24 is the exact integral
+  // under this model, not a trapezoidal approximation during infusion.
+  const clearance = dose / infusion / peak *
+    (Math.expm1(-k * infusion) / Math.expm1(-k * interval)); // L/h
+  const vd = clearance / k; // L
+  const auc = (24 / interval) * dose / clearance; // mg·h/L
+  const result = { auc, k, halfLife, peak, trough, clearance, vd };
+  if (!Object.values(result).every(n => Number.isFinite(n) && n > 0))
+    throw new Error('คำนวณไม่ได้ กรุณาตรวจเวลาที่เจาะและหน่วยของระดับยา');
+  return result;
+}
+
+/**
+ * Piperacillin/tazobactam dose lookup for adults with stable kidney function
+ * and no renal replacement therapy. Caller must confirm clinical eligibility
+ * and the local protocol before using this table. Does not select antibiotics.
+ * Supply unrounded CrCl in mL/min. Doses are combined grams per administration.
+ * Interval and maintenance infusion duration are in hours.
+ */
+function tazo(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) ||
+      Object.keys(input).some(key => !['crcl', 'mode', 'indication'].includes(key))) {
+    throw new Error('รับเฉพาะค่า CrCl วิธีให้ยา และข้อบ่งใช้ หลังตรวจสอบเกณฑ์ผู้ป่วยแล้ว');
+  }
+  const {crcl, mode, indication} = input;
+  if (!Number.isFinite(crcl) || crcl <= 0) {
+    throw new Error('กรอกค่า CrCl ที่มากกว่า 0 ในหน่วย mL/min');
+  }
+  if (mode !== 'standard' && mode !== 'extended') {
+    throw new Error('เลือกวิธีให้ยาทางหลอดเลือดดำ');
+  }
+  if (indication !== 'other' && indication !== 'hap') {
+    throw new Error('เลือกข้อบ่งใช้ให้ชัดเจน');
+  }
+
+  // UCSF adult inpatient protocol §§IV–VI (2024)
+  // https://idmp.ucsf.edu/piptazoextendedinfusion
+  // New starts only. Caller excludes prior dosing, prior 60-day GNR I/R,
+  // CF, ED/OR/procedure/PACU and inadequate IV access in addition to the
+  // general restrictions above. Load over 30 min once, begin first 4-hour
+  // dose immediately after the load. No automatic change of protocol.
+  if (mode === 'extended') {
+    if (crcl <= 20) {
+      throw new Error('ตารางให้ยา 4 ชั่วโมงนี้ใช้เฉพาะ CrCl มากกว่า 20 mL/min ให้ตรวจแนวทางของโรงพยาบาล');
+    }
+    return {dose: 4.5, interval: 8, infusion: 4, loading: 4.5, band: 'CrCl > 20 mL/min'};
+  }
+
+  // US ZOSYN prescribing information §2.4, Table 1 (revised May 2026)
+  // https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8db6bd91-2106-4bfd-8cc8-38aaf1e18d17
+  // "hap" = nosocomial pneumonia. "other" = other labeled indications.
+  const hap = indication === 'hap';
+  if (crcl > 40) {
+    return {dose: hap ? 4.5 : 3.375, interval: 6, infusion: 0.5, loading: null, band: 'CrCl > 40 mL/min'};
+  }
+  if (crcl >= 20) {
+    return {dose: hap ? 3.375 : 2.25, interval: 6, infusion: 0.5, loading: null, band: 'CrCl 20–40 mL/min'};
+  }
+  return {dose: 2.25, interval: hap ? 6 : 8, infusion: 0.5, loading: null, band: 'CrCl < 20 mL/min'};
+}
+
+const el=id=>document.getElementById(id);
+const value=id=>el(id).value;
+const num=id=>numberInput(value(id));
+const form=el('calc');
+const names={actual:'น้ำหนักจริง',ideal:'IBW',adjusted:'AdjBW40'};
+const selected=id=>el(id).selectedOptions[0].textContent;
+const tabs=document.querySelectorAll('.tools a');
+const txt=(id,str)=>{el(id).textContent=str};
+let page='', ready=null, linked=null;
+function hideResult() {
+  ready=null;
+  for(const id of ['result','error','manualCopy']) el(id).hidden=true;
+  el('manualCopy').value='';
+  for(const id of ['resultText','error','status']) txt(id,'');
+  txt('copy','คัดลอกสรุป');
+}
+function updateFields() {
+  el('extended').hidden=value('protocol')!=='extended';
+  el('heightLabel').querySelector('small').textContent=value('basis')==='actual'?'cm · ไม่บังคับ':'cm · จำเป็น';
+  el('renal').readOnly=Boolean(linked);
+  el('manual').hidden=!linked;
+  txt('source',linked ? 'จาก Cockcroft–Gault · '+linked.info+' · ใช้ค่าก่อนปัดเศษ' : 'ใช้ค่า CrCl โดยตรง ห้ามกรอก eGFR ที่ปรับต่อ 1.73 m²');
+}
+function revokeDose() {
+  el('review').checked=el('newStart').checked=false;
+}
+function unlink() {
+  linked=null;
+  el('renal').value='';
+  revokeDose();
+}
+function changePage() {
+  const name=location.hash.slice(1);
+  const dest=['crcl','tazo','vanco'].includes(name)?name:'crcl';
+  if(page!==dest) hideResult();
+  page=dest;
+  for(const tab of tabs) {
+    if(tab.hash==='#'+page) tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  for(const block of document.querySelectorAll('[data-page]')) block.hidden=block.dataset.page!==page;
+  for(const block of document.querySelectorAll('[data-info]')) block.hidden=block.dataset.info!==page;
+  updateFields();
+}
+function resetAll() {
+  form.reset(); unlink(); hideResult(); updateFields();
+}
+function showMessage(id){
+  const node=el(id);
+  node.hidden=false;
+  node.focus({preventScroll:true});
+  node.scrollIntoView({block:'nearest'});
+}
+function isAdult(){
+  if(!el('adult').checked) throw Error('ยืนยันเกณฑ์ผู้ป่วยด้านบนก่อนคำนวณ รุ่นนี้งดแสดงผลในเด็ก หญิงตั้งครรภ์ ผู้ที่ไตไม่คงที่ มี AKI หรือได้รับการบำบัดทดแทนไต รวมถึง CRRT');
+  if(value('age').trim() && (!Number.isInteger(num('age')) || num('age')<18 || num('age')>120)) throw Error('ตรวจอายุในแท็บ CrCl อีกครั้ง รุ่นนี้รองรับผู้ใหญ่อายุ 18–120 ปี หากเปลี่ยนผู้ป่วยให้ล้างทั้งหมดก่อน');
+}
+function renalResult() {
+  const age=num('age'), sex=value('sex'), weight=num('weight'), basis=value('basis');
+  const r=crcl({age,sex,weight,height:value('height').trim()?num('height'):null,scr:num('scr'),unit:value('unit'),basis});
+  if(r.ibw!==null && weight<r.ibw && basis!=='actual') throw Error('น้ำหนักจริงต่ำกว่า IBW รุ่นนี้รองรับเฉพาะการใช้น้ำหนักจริงในกรณีนี้ โปรดตรวจแนวทางของยาที่ใช้');
+  const info=[selected('sex')+' '+age+' ปี',names[basis]+' '+Number(r.kg.toFixed(2))+' kg','SCr '+num('scr')+' '+selected('unit')].join(' · ');
+  const lines=[['minor','CrCl โดย Cockcroft–Gault'],['primary',crText(r.crcl)+' mL/min'],['',info]];
+  if(r.bmi!=null) lines.push(['minor','BMI '+r.bmi.toFixed(1)+(r.ibw==null?'':' · IBW '+r.ibw.toFixed(1)+' kg · AdjBW40 '+r.adj.toFixed(1)+' kg')]);
+  if(value('unit')==='umol') lines.push(['minor','SCr เทียบเท่า '+Number(r.mg.toFixed(4))+' mg/dL']);
+  if(r.bmi===null) lines.push(['minor','ไม่ได้ใส่ส่วนสูง ตรวจความเหมาะสมของน้ำหนักที่เลือกก่อนใช้ปรับยา']);
+  else if(r.bmi>=30 || r.bmi<18.5 || (r.ibw && weight>1.3*r.ibw)) lines.push(['warning','น้ำหนักอาจทำให้ CrCl คลาดเคลื่อน ตรวจวิธีเลือกน้ำหนักตามแนวทางของยาที่ใช้ก่อนปรับขนาด']);
+  if(r.crcl>300) lines.push(['warning','CrCl สูงเกินช่วงที่รองรับใน Tazo ตรวจหน่วย SCr และน้ำหนักอีกครั้ง']);
+  return {lines,link:r.crcl<=300?{crcl:r.crcl,info}:null};
+}
+function vancoResult() {
+  if(!el('steady').checked) throw Error('ต้องยืนยัน steady state ตารางให้ยาคงที่ และเวลาเจาะในรอบเดียวกันก่อนประเมิน AUC24');
+  const x=fromSamples({dose:num('dose'),interval:num('interval'),minutes:num('minutes'),c1:num('c1'),c2:num('c2'),after:num('after'),before:num('before')});
+  const r=vanco(x);
+  if(r.auc<0.1 || r.trough<0.01 || r.peak>500 || r.clearance<0.005 || r.vd>1000 || r.vd<1 || r.halfLife>1000) throw Error('ผล PK อยู่นอกขอบเขตรุ่นทดลอง ตรวจหน่วย เวลาเจาะ ระดับยา และประวัติให้ยากับเภสัชกร');
+  return {lines:[
+    ['minor','Vancomycin · AUC24 โดยประมาณที่ steady state'],
+    ['primary',r.auc.toFixed(1)+' mg·h/L'],
+    ['',x.dose+' mg IV ทุก '+x.interval+' ชม. หยด '+num('minutes')+' นาที'],
+    ['minor','C1 '+x.c1+' mg/L หลังหยดจบ '+num('after')+' นาที · C2 '+x.c2+' mg/L ก่อนโดสถัดไป '+num('before')+' นาที'],
+    ['','ระดับยาประมาณเมื่อหยดจบ '+r.peak.toFixed(2)+' mg/L · ก่อนโดสถัดไป '+r.trough.toFixed(2)+' mg/L'],
+    ['minor','CL '+r.clearance.toFixed(2)+' L/h · Vd '+r.vd.toFixed(1)+' L · t½ '+r.halfLife.toFixed(2)+' h'],
+    ['minor','ใช้ติดตามระดับยาเท่านั้น ต้องประเมินเป้าหมายและการปรับขนาดยาแยกตามผู้ป่วย']
+  ]};
+}
+function tazoResult(){
+  const cr=linked ? linked.crcl : num('renal');
+  if(!(cr>0 && cr<=300)) throw Error('ตรวจค่าและหน่วย CrCl เครื่องมือนี้รับค่ามากกว่า 0 ถึง 300 mL/min');
+  const indication=value('indication'), mode=value('protocol');
+  if(!indication) throw Error('เลือกข้อบ่งใช้ของยา');
+  if(!mode) throw Error('เลือกวิธีให้ยาทางหลอดเลือดดำ');
+  const r=tazo({crcl:cr,indication,mode});
+  if(mode==='extended' && !el('newStart').checked) throw Error('ตรวจข้อจำกัดและยืนยันว่าเข้าเกณฑ์เริ่มยาใหม่แบบ 4 ชั่วโมงก่อนดูตาราง');
+  if(!el('review').checked) throw Error('ยืนยันการทบทวนข้อบ่งใช้ ประวัติแพ้ยา ข้อห้ามใช้ และ CrCl ก่อนดูขนาดยา');
+  const lines=[
+    ['minor','Piperacillin/tazobactam · '+selected('protocol')],
+    ['',selected('indication')+' · '+r.band],
+    ['minor',linked ? 'CrCl '+crText(cr)+' mL/min · '+linked.info : 'CrCl ที่กรอก '+cr+' mL/min']
+  ];
+  if(Math.min(Math.abs(cr-20),Math.abs(cr-40))<=1) lines.push(['warning','ใกล้เกณฑ์แบ่งขนาดยา ตรวจการทำงานของไตและวิธีคำนวณ CrCl อีกครั้ง']);
+  if(r.loading){
+    lines.push(['primary','Loading '+r.loading+' g IV ใน 30 นาที ครั้งเดียว'],
+      ['','เริ่ม '+r.dose+' g IV หยดนาน '+r.infusion+' ชั่วโมงทันทีหลังจบ loading dose จากนั้นให้ทุก '+r.interval+' ชั่วโมง นับจากเวลาเริ่มหยดแต่ละครั้ง'],
+      ['warning','ใช้เฉพาะเริ่มคอร์สใหม่ที่เข้าเกณฑ์ UCSF ห้ามให้ loading dose ซ้ำ']);
+  } else {
+    lines.push(['primary',r.dose+' g IV ทุก '+r.interval+' ชั่วโมง'],['','หยดครั้งละ '+(r.infusion*60)+' นาที · ขนาดรวมของยาทั้งสอง']);
+  }
+  lines.push(['minor','ขนาดอ้างอิงเท่านั้น ตรวจข้อกำหนดของโรงพยาบาล ความไวเชื้อ และยาร่วมก่อนสั่งยา']);
+  return {lines};
+}
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  hideResult();
+  try{
+    isAdult();
+    const answer=({crcl:renalResult,vanco:vancoResult,tazo:tazoResult})[page]();
+    for(const [cls,line] of answer.lines){
+      const p=document.createElement('p');
+      p.className=cls; p.textContent=line; el('resultText').append(p);
+    }
+    el('transfer').hidden=!answer.link;
+    ready=answer;
+    showMessage('result');
+  }catch(err){
+    hideResult(); txt('error',err.message); showMessage('error');
+  }
+});
+function edit(event){
+  const target=event.target, id=target.id;
+  hideResult();
+  if(id==='unit' && event.type==='change') {
+    el('scr').value=''; txt('status','เปลี่ยนหน่วยแล้ว กรุณากรอก SCr ใหม่');
+  }
+  if(id==='adult' && !target.checked) {
+    revokeDose(); el('steady').checked=false;
+    if(linked) unlink();
+  }
+  if(target.closest('[data-page="crcl"]')){
+    if(linked) unlink();
+    revokeDose();
+  }
+  if(['renal','indication','protocol'].includes(id)) revokeDose();
+  if(id==='newStart') el('review').checked=false;
+  if(target.closest('[data-page="vanco"]') && id!=='steady') el('steady').checked=false;
+  updateFields();
+}
+form.addEventListener('input',edit);
+form.addEventListener('change',edit);
+el('clear').onclick=()=>{resetAll();txt('status','ล้างข้อมูลทั้งสามเครื่องมือแล้ว');el('adult').focus()};
+el('transfer').onclick=()=>{
+  if(!ready?.link) return;
+  linked=ready.link; revokeDose();
+  el('renal').value=crText(linked.crcl);
+  el('indication').value=''; el('protocol').value='';
+  location.hash='tazo'; changePage(); el('indication').focus();
+};
+el('manual').onclick=()=>{unlink();hideResult();updateFields();el('renal').focus()};
+el('copy').onclick=async()=>{
+  const saved=ready;
+  if(!saved) return;
+  const summary=['รุ่นทดลอง · ตรวจสอบก่อนใช้', ...saved.lines.map(x=>x[1])].join('\n');
+  try{
+    await navigator.clipboard.writeText(summary);
+    if(saved===ready) txt('copy','คัดลอกแล้ว');
+  }catch{
+    if(saved!==ready) return;
+    const area=el('manualCopy');
+    area.value=summary; area.hidden=false; area.focus(); area.select();
+    txt('status','เลือกข้อความไว้แล้ว กดคัดลอกบนอุปกรณ์');
+  }
+};
+document.querySelectorAll('details a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+window.addEventListener('hashchange',changePage);
+window.addEventListener('pagehide',resetAll);
+window.addEventListener('pageshow',e=>{if(e.persisted) resetAll(); changePage()});
+resetAll(); changePage();
+
+})();
 </script>
 </body>
 </html>
