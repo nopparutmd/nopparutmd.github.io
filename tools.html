@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinical tools | Nopparut Teravaninthorn, M.D.</title>
-<meta name="description" content="เครื่องมือรุ่นทดลองสำหรับบุคลากรทางการแพทย์ คำนวณ CrCl ขนาด Vancomycin และ Tazo สารน้ำเด็ก Holliday–Segar และยาระยะแรกใน NSTEMI หรือ STEMI">
+<meta name="description" content="เครื่องมือรุ่นทดลองสำหรับบุคลากรทางการแพทย์ · CrCl, Vancomycin, Tazo, สารน้ำเด็ก, ACS, neonatal sepsis, ยากันชัก และ diazepam IV">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://nopparutmd.github.io/tools.html">
 <meta property="og:title" content="Clinical tools | Nopparut Teravaninthorn, M.D.">
-<meta property="og:description" content="เครื่องมือรุ่นทดลองสำหรับบุคลากรทางการแพทย์ คำนวณ CrCl ขนาด Vancomycin และ Tazo สารน้ำเด็ก Holliday–Segar และยาระยะแรกใน NSTEMI หรือ STEMI">
+<meta property="og:description" content="เครื่องมือรุ่นทดลองสำหรับบุคลากรทางการแพทย์ · CrCl, Vancomycin, Tazo, สารน้ำเด็ก, ACS, neonatal sepsis, ยากันชัก และ diazepam IV">
 <meta property="og:url" content="https://nopparutmd.github.io/tools.html">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{
@@ -186,6 +186,24 @@ h2[tabindex]:focus{outline:0}
  #calc [data-page=fluids] .grid{grid-template-columns:1fr}
  #calc [data-page=vanco] .grid{grid-template-columns:1fr 1fr}
 }
+#calc :is([data-page=eos],[data-page=diazepam],[data-page=seizure],[data-page=neo]){margin-top:18px}
+#calc .age-tabs{display:flex;padding:4px;border-radius:10px;gap:6px;margin:0 0 20px;background:var(--wash)}
+.age-tabs a{flex:1;min-width:0;display:grid;place-items:center;min-height:40px;border-radius:7px;color:var(--muted);font-size:14px;font-weight:500;text-align:center}
+.age-tabs a[aria-current]{background:var(--bg);color:var(--link);box-shadow:0 1px 4px #0001}
+.age-tabs a:hover,.jump a,.hint a{color:var(--link)}
+.jump{margin:12px 0;font-size:14px;line-height:1.6}
+.jump a:hover,.hint a:hover{text-decoration:underline;text-underline-offset:3px}
+.clinical-note{background:var(--tint);color:var(--warning);border-radius:8px;padding:11px 13px;line-height:1.6;font-size:14px;margin-top:14px}
+.clinical-note a{text-decoration:underline;text-underline-offset:3px}
+#calc .grid>label{min-width:0}
+#calc .grid>label>select{max-width:100%}
+#calc .grid>label.full{grid-column:1/-1}
+#calc .grid>label>small{display:inline-block}
+@media(max-width:465px){
+  #calc :is([data-page=diazepam],[data-page=seizure]) .grid{grid-template-columns:1fr}
+  .age-tabs a{font-size:13px}
+  #resultText p.primary{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -216,9 +234,13 @@ h2[tabindex]:focus{outline:0}
   <a class="entry" href="#tazo"><span><strong lang="en">Tazo</strong><small>Piperacillin/tazobactam · หยด 30 นาที หรือ 4 ชม.</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"><path d="m7.2 4.5 5.6 5.5-5.6 5.5"/></svg></a>
   <a class="entry" href="#fluids"><span><strong lang="en">Holliday–Segar</strong><small>สารน้ำเด็ก · เปรียบเทียบ M, M + 3% และ M + 6%</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"><path d="m7.2 4.5 5.6 5.5-5.6 5.5"/></svg></a>
   <a class="entry" href="#acs"><span><strong lang="en">NSTEMI / STEMI</strong><small>Enoxaparin SC และยาต้านเกล็ดเลือด (DAPT)</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"><path d="m7.2 4.5 5.6 5.5-5.6 5.5"/></svg></a>
+  <a class="entry" href="#eos"><span><strong lang="en">Early-onset sepsis</strong><small>ทารกอายุน้อยกว่า 72 ชม. · Ampicillin และ Gentamicin</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"><path d="m7.2 4.5 5.6 5.5-5.6 5.5"/></svg></a>
+  <a class="entry" href="#seizure"><span><strong lang="en">Antiseizure loading dose</strong><small>ยากันชัก IV · ทารกแรกเกิด เด็ก และผู้ใหญ่</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"><path d="m7.2 4.5 5.6 5.5-5.6 5.5"/></svg></a>
+  <a class="entry" href="#diazepam"><span><strong lang="en">Diazepam IV</strong><small>ชักเกร็งกระตุกต่อเนื่อง · ตรวจขนาดยาและการให้ซ้ำ</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6"><path d="m7.2 4.5 5.6 5.5-5.6 5.5"/></svg></a>
 </nav>
 <form id="calc" hidden autocomplete="off" novalidate>
 <label class="check scope" id="adultRow"><input type="checkbox" id="adult"><span>อายุ ≥ 18 ปี ไตคงที่ ไม่มี AKI ไม่ได้รับการบำบัดทดแทนไต และไม่ตั้งครรภ์</span></label>
+<button type="submit" hidden>คำนวณ</button>
 
 <div class="reuse" id="reuse" hidden>
   <a id="toRenal" class="text" href="#crcl">คำนวณ CrCl จาก SCr →</a>
@@ -353,6 +375,143 @@ h2[tabindex]:focus{outline:0}
   <p>CrCl &lt; 30 ใช้ตารางไตเสื่อมในฉลาก Lovenox สหรัฐฯ รุ่นนี้งดแสดงขนาดสำหรับ STEMI ที่ CrCl &lt; 30 และน้ำหนัก &gt; 100 kg เพื่อให้ทีมทบทวนขนาดสูงสุด</p>
   <p>ไม่ใช้เลือกวิธีเปิดหลอดเลือด ขนาดยาละลายลิ่มเลือด หรือระยะเวลา DAPT ประเมินความเสี่ยงเลือดออก ติดตาม Hb เกล็ดเลือดและไต และแจ้งเวลาที่ให้ยาครั้งล่าสุดแก่ทีมรับต่อ</p>
   <p><a href="https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009" target="_blank" rel="noopener noreferrer">ACC/AHA 2025 ↗</a> · <a href="https://academic.oup.com/eurheartj/article/44/38/3720/7243210" target="_blank" rel="noopener noreferrer">ESC 2023 §6 ↗</a> · <a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3d263380-4f44-4fd8-aa2a-e69702ab258f&amp;type=display" target="_blank" rel="noopener noreferrer">Lovenox §§2.2–2.4 ↗</a> · <a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1547e2b6-8858-178e-e063-6394a90abb23&amp;type=display" target="_blank" rel="noopener noreferrer">Brilinta ↗</a> · <a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227&amp;type=display" target="_blank" rel="noopener noreferrer">Plavix ↗</a></p>
+</details>
+</div>
+<div data-page="eos" hidden>
+<h2 tabindex="-1">Early-onset sepsis</h2>
+<p class="sub">ทารกอายุต่ำกว่า 72 ชั่วโมง · ยาปฏิชีวนะ IV ครั้งแรกตาม NeoMedQ</p>
+<p class="hint">เก็บเลือดเพาะเชื้อก่อนให้ยาโดยไม่ทำให้การรักษาล่าช้า เริ่มยาโดยเร็วภายใน 1 ชั่วโมงหลังตัดสินใจรักษา ไม่รอผลเพาะเชื้อ</p>
+<div class="grid">
+  <label>น้ำหนักที่ใช้คำนวณ <small>กรัม</small><input id="eGrams" inputmode="numeric" placeholder="200–6500"></label>
+  <label>อายุหลังคลอด <small>ชั่วโมงเต็ม</small><input id="eHours" inputmode="numeric" placeholder="0–71"></label>
+  <label>GA แรกคลอด <small>สัปดาห์เต็ม</small><input id="eWeeks" inputmode="numeric" placeholder="22–42"></label>
+  <label>เศษวันของ GA <small>วัน</small><input id="eDays" inputmode="numeric" placeholder="0–6"></label>
+</div>
+<p id="ePreview" class="hint" aria-live="polite">PMA = GA แรกคลอด + อายุหลังคลอด · กรอก 0 ถ้ายังไม่ครบ 1 ชั่วโมง หรือไม่มีเศษวัน</p>
+<label class="check"><input type="checkbox" id="eFirst"><span>เลือกใช้ ampicillin ร่วมกับ gentamicin ตามแนวทางโรงพยาบาลแล้ว ทารกยังไม่ได้ยาทั้งสองชนิดและไม่สงสัยเยื่อหุ้มสมองอักเสบ</span></label>
+<label class="check"><input type="checkbox" id="eSafe"><span>ตรวจน้ำหนักและข้อห้ามแล้ว ไม่มีประวัติแพ้ยากลุ่มนี้ ไตหรือตับผิดปกติ ปัสสาวะน้อย ภาวะขาดออกซิเจนรุนแรง HIE การทำ cooling โรคกล้ามเนื้ออ่อนแรง ยาร่วมที่เป็นพิษต่อไตหรือหู หรือประวัติ MT-RNR1 ชนิดเสี่ยง</span></label>
+<button type="submit" class="go">คำนวณขนาดยาครั้งแรก</button>
+<details>
+  <summary>วิธีคำนวณ ข้อจำกัด และการติดตามยา</summary>
+  <p>ใช้หลังทีมรักษาตัดสินใจเริ่มยาแล้วเท่านั้น เครื่องมือนี้ไม่ประเมินความเสี่ยง EOS หากมีข้อยกเว้นหรือทราบว่ามีตัวแปร MT-RNR1 ที่เสี่ยงหูตึงจาก aminoglycoside ให้ทบทวนยากับทีมทารกแรกเกิดทันที ไม่ชะลอการรักษาเพื่อรอตรวจยีน</p>
+  <p>ใช้ dosing weight ที่ทีมรักษายืนยัน กรอกเป็นกรัม ระบบหารด้วย 1,000 เพื่อแปลงเป็น kg ช่วงน้ำหนักและ GA ที่รับเป็นขอบเขตของเครื่องมือ ตรวจหน่วยและการปัดขนาดยากับเภสัชกรก่อนเตรียมยา</p>
+  <p>NeoMedQ 2025 สำหรับช่วงอายุนี้ให้ ampicillin 50 mg/kg/ครั้ง ห่างกัน 12 ชม. และ gentamicin 5 mg/kg/ครั้ง ระยะห่างตาม PMA ถึง 29+6 สัปดาห์คือ 48 ชม. ที่ 30+0 ถึง 34+6 คือ 36 ชม. และตั้งแต่ 35+0 คือ 24 ชม. ทบทวนอายุ การทำงานของไต อาการ และผลเพาะเชื้อก่อนให้ต่อ</p>
+  <p>ห้ามผสมยาทั้งสองเข้าด้วยกัน หากใช้สายเดียวกันให้ล้างสายก่อนและหลังให้ยาแต่ละชนิด ติดตามปัสสาวะและการทำงานของไต ระวังพิษต่อหู หากรักษาเกิน 48 ชม. หรือเภสัชจลนศาสตร์เปลี่ยน ให้ติดตามระดับ gentamicin ตามแนวทางหน่วยงาน โดย NeoMedQ ระบุให้เจาะ trough 30 นาทีก่อนครั้งที่ 3 และรอผลก่อนให้ครั้งนั้น</p>
+  <p>ขนาดยาและการติดตาม · <a href="https://www.health.qld.gov.au/__data/assets/pdf_file/0026/852209/nmq-ampicillin.pdf">NeoMedQ Ampicillin ↗</a> · <a href="https://www.health.qld.gov.au/__data/assets/pdf_file/0023/945320/nmq-gentamicin.pdf">NeoMedQ Gentamicin ↗</a></p>
+  <p>ขอบเขตและเวลาเริ่มยา · <a href="https://health.ucdavis.edu/media-resources/pediatrics/documents/pdfs/clinical-guidelines/ID-NICU-Antibiotic-Guidelines.pdf">UC Davis NICU ↗</a> · <a href="https://www.nice.org.uk/guidance/ng195">NICE NG195 §§1.13, 1.15 ↗</a> · <a href="https://www.gov.uk/drug-safety-update/aminoglycosides-gentamicin-amikacin-tobramycin-and-neomycin-increased-risk-of-deafness-in-patients-with-mitochondrial-mutations">MHRA ความเสี่ยงต่อการได้ยิน ↗</a></p>
+</details>
+</div>
+<div data-page="seizure" hidden>
+<nav class="age-tabs" aria-label="กลุ่มอายุของผู้ป่วย"><a href="#seizure" aria-current="page">เด็กและผู้ใหญ่</a><a href="#neo">แรกเกิด 0–27 วัน</a></nav>
+<h2 tabindex="-1">Antiseizure loading dose</h2>
+<p class="sub">Convulsive status epilepticus · ยาลำดับสองทาง IV ครั้งเดียว</p>
+<p class="hint">เรียกทีมฉุกเฉิน ดูแล ABC ตรวจน้ำตาลและแก้สาเหตุทันที ติดตาม ECG ความดันและ SpO₂ พร้อมช่วยหายใจ</p>
+<div class="grid">
+  <label>ช่วงอายุ
+    <select id="szAge">
+      <option value="">เลือกอายุ</option>
+      <option value="infant">28 วันถึง &lt;2 ปี</option>
+      <option value="child">2–17 ปี</option>
+      <option value="adult">≥18 ปี</option>
+    </select>
+  </label>
+  <label>น้ำหนัก <small>kg</small><input id="szKg" inputmode="decimal" placeholder="kg" disabled></label>
+</div>
+<p class="hint" id="szYoung" hidden>พ้นระยะแรกเกิดแล้วเท่านั้น หากคลอดก่อนกำหนดต้องมีอายุแก้ไข ≥28 วัน เด็กที่ยังอยู่ในความดูแลของทีมทารกแรกเกิดใช้แนวทางของทีมนั้น</p>
+<label class="protocol">เลือกยาเพียงชนิดเดียว
+  <select id="szDrug" disabled>
+    <option value="">เลือกอายุก่อน</option>
+    <option value="lev">Levetiracetam</option>
+    <option value="fos" id="szFos">Fosphenytoin · mg PE</option>
+    <option value="vpa" id="szVpa">Valproate · mg</option>
+  </select>
+</label>
+<label class="protocol" id="szRate" hidden>Levetiracetam ตามแนวทางของ รพ.
+  <select id="szMgKg" disabled>
+    <option value="">เลือกขนาดต่อ kg</option>
+    <option value="40">40 mg/kg</option>
+    <option value="60">60 mg/kg</option>
+  </select>
+</label>
+<p class="hint" id="szGuide" aria-live="polite"></p>
+<p class="hint">งดใช้เครื่องมือนี้กรณีตั้งครรภ์ ใส่ท่อช่วยหายใจแล้ว โรคตับ ไตบกพร่องรุนแรง โรคเมตาบอลิกแต่กำเนิด หรือชักจากบาดเจ็บรุนแรง ภาวะขาดออกซิเจนหลังหัวใจหยุดเต้น น้ำตาลหรือเกลือแร่ผิดปกติ หรือสารพิษ</p>
+<label class="check"><input type="checkbox" id="szStatus"><span>ยังชักเกร็งกระตุกต่อเนื่องหรือชักซ้ำโดยไม่ฟื้น ≥5 นาที แม้ได้ benzodiazepine <span id="szBenzo">ครบขนาด</span> (นับรวมก่อนถึง รพ.) และยังไม่ได้ยาลำดับสองในครั้งนี้</span></label>
+<label class="check"><input type="checkbox" id="szSafe"><span>ยืนยันกลุ่มอายุและน้ำหนัก ตรวจข้อจำกัด ประวัติแพ้ยา ยาเดิม และแนวทาง รพ. แล้ว <span id="szReview"></span></span></label>
+<button type="submit" class="go">คำนวณ IV loading dose</button>
+<details>
+  <summary>ขอบเขตและแหล่งอ้างอิง</summary>
+  <p>ใช้สำหรับการชักเกร็งกระตุกทั้งตัวที่ยังไม่หยุดหลังให้ benzodiazepine อย่างเหมาะสมเท่านั้น ไม่ใช้เมื่อหยุดชักแล้ว ให้ยาซ้ำ หรือคำนวณ maintenance</p>
+  <p>อายุ 28 วันถึงต่ำกว่า 2 ปี ใช้แนวทางเด็ก <a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines">RCUK PLS 2025 ↗</a> ที่ระบุ levetiracetam 40–60 mg/kg รุ่นนี้ให้เลือกสองขนาดที่ปลายช่วง เกณฑ์อายุแก้ไขและช่วงน้ำหนักเป็นข้อจำกัดของเครื่องมือ</p>
+  <p>อายุ ≥2 ปี อิง <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7241415/">ESETT ↗</a> และ <a href="https://aesnet.org/docs/default-source/press-releases-assets/cse-treatment-chart-final_rerelease.pdf">AES ↗</a> คำนวณยาที่เลือกเพียงชนิดเดียว ตรวจสอบขนาดและเวลาหยดยาตามแนวทาง รพ. ก่อนใช้ เพราะอาจต่างจากฉลากยาและ <a href="https://www.thaiepilepsysociety.com/wp-content/uploads/2022/12/CPG-%E0%B8%A5%E0%B8%A1%E0%B8%8A%E0%B8%B1%E0%B8%81-64.pdf#page=106">แนวทางไทย พ.ศ. 2564 ↗</a></p>
+  <p>ตรวจข้อห้ามและปฏิกิริยาระหว่างยาจากฉลาก <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6d5784d-abf9-45fe-ac5a-d5c53bd50f7e">Levetiracetam ↗</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb38bc6a-99c7-4cda-b3f0-37f629d060cf">Fosphenytoin ↗</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3dfb6da1-f66a-4618-9f74-d2d6c16c0b58">Valproate ↗</a></p>
+</details>
+</div>
+<div data-page="neo" hidden>
+<nav class="age-tabs" aria-label="กลุ่มอายุของผู้ป่วย"><a href="#seizure">เด็กและผู้ใหญ่</a><a href="#neo" aria-current="page">แรกเกิด 0–27 วัน</a></nav>
+<h2 tabindex="-1">Neonatal seizures</h2>
+<p class="sub">Phenobarbital IV · loading ครั้งแรก · อายุหลังคลอด 0–27 วัน</p>
+<p class="hint">เรียกทีมทารกแรกเกิด ดูแล ABC ตรวจ DTX และแก้ภาวะน้ำตาลต่ำทันที ประเมิน Ca, การติดเชื้อและ HIE ร่วมด้วย ใช้ EEG ยืนยันและติดตามการชักเมื่อทำได้</p>
+<div class="grid">
+  <label>อายุหลังคลอด <small>วันเต็ม</small><input id="neoAge" inputmode="numeric" placeholder="0–27"></label>
+  <label>น้ำหนักแรกเกิด <small>กรัม</small><input id="neoBirth" inputmode="numeric" placeholder="300–7000"></label>
+  <label>น้ำหนักที่ใช้คำนวณยา <small>กรัม</small><input id="neoWeight" inputmode="numeric" placeholder="300–7000"></label>
+</div>
+<p class="hint">กรอกน้ำหนักทั้งสองช่องเป็นกรัม ใช้น้ำหนักแรกเกิดแบ่งกลุ่มที่ 1,500 กรัม และใช้น้ำหนักที่ทีมทารกแรกเกิดยืนยันในการคำนวณยา</p>
+<label class="check"><input type="checkbox" id="neoFirst"><span>มีข้อบ่งใช้ยาระงับชัก ยังไม่ได้รับยากันชักในครั้งนี้ ไม่เคยได้รับ phenobarbital และไม่สงสัย channelopathy</span></label>
+<label class="check"><input type="checkbox" id="neoSafe"><span>ตรวจยาร่วมแล้ว ไม่มีประวัติแพ้ barbiturates, porphyria หรือตับไตบกพร่อง พร้อมติดตามหัวใจ การหายใจ ความดัน และช่วยหายใจทันที</span></label>
+<button type="submit" class="go">คำนวณ Phenobarbital IV</button>
+<details>
+  <summary>เกณฑ์น้ำหนักและข้อควรระวัง</summary>
+  <p>NeoMedQ 2026 กำหนดขนาดเริ่มต้นสำหรับภาวะชักตามน้ำหนักแรกเกิด ต่ำกว่า 1,500 กรัม ใช้ 10 mg/kg ตั้งแต่ 1,500 กรัมขึ้นไป ใช้ 20 mg/kg ตรวจขนาดกับแนวทาง NICU และตรวจสูตรยาฉีดสำหรับทารกก่อนให้ เฝ้าระวังยารั่วออกนอกหลอดเลือด</p>
+  <p>หากสงสัย channelopathy เช่น มีประวัติชักช่วงแรกเกิดในครอบครัว ให้ปรึกษากุมารประสาทแพทย์เพื่อเลือกยา กรณีตับหรือไตบกพร่องต้องประเมินเฉพาะราย รุ่นนี้ไม่คำนวณการให้ซ้ำ ขนาดต่อเนื่อง หรือการรักษาภาวะถอนยา</p>
+  <p><a href="https://www.health.qld.gov.au/__data/assets/pdf_file/0012/1100802/nmq-phenobarbital.pdf">NeoMedQ Phenobarbital ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37655702/">ILAE 2023 ↗</a> · <a href="https://www.health.qld.gov.au/__data/assets/pdf_file/0030/143697/g-seizures.pdf">Queensland neonatal seizures ↗</a></p>
+</details>
+</div>
+<div data-page="diazepam" hidden>
+<h2 tabindex="-1">Diazepam IV</h2>
+<p class="sub">Convulsive status epilepticus · แนวทางไทย พ.ศ. 2564 ตารางที่ 25</p>
+<p class="hint">เรียกทีมกู้ชีพทันที ดูแล ABC ตรวจ DTX และแก้สาเหตุที่แก้ไขได้ เตรียมถุงลมช่วยหายใจและติดตาม SpO₂, RR, ECG, BP ต่อเนื่อง อย่ารอผลคำนวณเพื่อเริ่มกู้ชีพ</p>
+<div class="grid">
+  <label>กลุ่มอายุ<select id="dzAge">
+    <option value="">เลือกอายุ</option>
+    <option value="baby">ต่ำกว่า 3 เดือน</option>
+    <option value="child">3 เดือน ถึงก่อน 18 ปี</option>
+    <option value="adult">18–64 ปี</option>
+    <option value="older">65 ปีขึ้นไป</option>
+  </select></label>
+  <label>น้ำหนักจริง <small>kg</small><input id="dzKg" inputmode="decimal" placeholder="kg · ทศนิยม 1 ตำแหน่ง"></label>
+</div>
+<p id="dzBaby" class="clinical-note" hidden>อายุต่ำกว่า 3 เดือนอยู่นอกขอบเขต ให้ทีมทารกแรกเกิดหรือกุมารแพทย์ประเมินทันที หากอายุ 0–27 วัน ดู <a href="#neo">Neonatal seizures</a></p>
+<p id="dzOld" class="clinical-note" hidden>ผู้สูงอายุเสี่ยงกดการหายใจและอาจต้องลดขนาด ให้ทีมรักษาประเมินขนาดเฉพาะรายทันที</p>
+<label class="protocol">Benzodiazepine ที่ได้ในรอบนี้ <small>รวมที่บ้านและก่อนถึง รพ. ทุกทาง</small>
+  <select id="dzPrior">
+    <option value="">เลือกประวัติการให้ยา</option>
+    <option value="none">ยังไม่ได้รับ</option>
+    <option value="one">Diazepam IV 1 ครั้งเท่านั้น</option>
+    <option value="other">ยาอื่นหรือทางอื่น 1 ครั้ง</option>
+    <option value="two">ได้แล้ว 2 ครั้งขึ้นไป</option>
+    <option value="unknown">ไม่ทราบประวัติแน่ชัด</option>
+  </select>
+</label>
+<div class="grid" id="dzRepeat" hidden>
+  <label>Diazepam IV ครั้งแรก <small>mg</small><input inputmode="decimal" id="dzFirstMg" placeholder="ขนาดที่ให้จริง (mg)"></label>
+  <label>เวลาผ่านไป <small>นาทีหลังครั้งแรก</small><input id="dzMinutes" inputmode="decimal" placeholder="นาที"></label>
+</div>
+<p id="dzEscalate" class="clinical-note" hidden>งดคำนวณ benzodiazepine ซ้ำ หากยังชักให้ทีมกู้ชีพประเมินทันทีและเตรียม <a href="#seizure">ยากันชักขั้นที่สอง →</a></p>
+<p id="dzReview" class="clinical-note" hidden>ตรวจชนิด ขนาด ทางให้ และเวลาที่ได้รับกับทีมกู้ชีพทันที รุ่นนี้ไม่คำนวณการให้สลับยาหรือทางให้ยา</p>
+<div id="dzChecks">
+  <label class="check"><input type="checkbox" id="dzStatus"><span>ยังชักเกร็งกระตุกต่อเนื่อง ≥ 5 นาที หรือชักซ้ำไม่ฟื้นระหว่างครั้งรวม ≥ 5 นาที ตรวจประวัติยาก่อนถึง รพ. แล้ว</span></label>
+  <label class="check"><input type="checkbox" id="dzSafe"><span>พร้อมช่วยหายใจและติดตามสัญญาณชีพ ตรวจข้อห้ามและยากดประสาทแล้ว ไม่มีภาวะช็อก การกดหายใจ หรือภาวะเปราะบาง และไม่สงสัยครรภ์เป็นพิษ</span></label>
+  <label class="check"><input type="checkbox" id="dzVolume"><span>แสดงปริมาตรด้วย · ยืนยันฉลาก 10 mg/2 mL (5 mg/mL) เท่านั้น</span></label>
+  <button class="go" type="submit">คำนวณ Diazepam IV</button>
+</div>
+<details>
+  <summary>สูตร ข้อจำกัด และแหล่งอ้างอิง</summary>
+  <p>ใช้ตารางที่ 25 ของสมาคมโรคลมชักแห่งประเทศไทย เด็ก 0.3 mg/kg IV ด้วยอัตราต่ำกว่า 2 mg/min ผู้ใหญ่ 0.15 mg/kg IV ด้วยอัตรา 2–5 mg/min สูงสุด 10 mg/ครั้งทั้งสองกลุ่ม ขนาดและอัตราอาจต่างจากฉลากยาต่างประเทศ ให้ยึด protocol โรงพยาบาลและตรวจสูตรยาที่มีจริง</p>
+  <p>หากยังชักหลังครั้งแรก 5–10 นาที ระบบประเมินครั้งที่สองเฉพาะกรณีให้ diazepam IV ตามสูตรเดียวกันเท่านั้น นับ benzodiazepine ทุกชนิดและทุกทาง ไม่ใช้เมื่อชักหยุดแล้ว หากครบสองครั้งและยังชักให้ประเมินยาขั้นที่สองทันที</p>
+  <p>ไม่ใช้เครื่องมือนี้เมื่อแพ้ยา มีต้อหินมุมปิดเฉียบพลันหรือต้อหินมุมเปิดที่ยังไม่ได้รักษา โคม่า ช็อก มีพิษจากแอลกอฮอล์ ยากลุ่ม opioid หรือยากดประสาท มีโรคทางเดินหายใจรุนแรง หรือจำเป็นต้องปรับขนาดเฉพาะราย ตรวจข้อห้ามตามฉลากและประเมินสาเหตุเฉพาะ เช่น eclampsia</p>
+  <p>เกณฑ์อายุและน้ำหนักเป็นขอบเขตของรุ่นทดลอง ระบบงดแสดงขนาดในผู้มีอายุต่ำกว่า 3 เดือนหรือ ≥ 65 ปี ปริมาตรเป็นค่าคำนวณก่อนปัด ตรวจความละเอียดของกระบอกฉีดยาก่อนใช้</p>
+  <p><a href="https://www.thaiepilepsysociety.com/wp-content/uploads/2022/12/CPG-%E0%B8%A5%E0%B8%A1%E0%B8%8A%E0%B8%B1%E0%B8%81-64.pdf#page=106">แนวทางโรคลมชักไทย ตาราง 25 ↗</a> · <a href="https://www.nice.org.uk/guidance/ng217/resources/epilepsies-in-children-young-people-and-adults-pdf-66143780239813#page=119">NICE NG217 §7 ↗</a> · <a href="https://www.rch.org.au/clinicalguide/guideline_index/Seizures_-_acute_management/">RCH การนับยาก่อนถึง รพ. ↗</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52fc91f4-992f-47cb-a7d2-b26d74577481">DailyMed ข้อห้ามและคำเตือน ↗</a></p>
 </details>
 </div>
 </form>
@@ -685,6 +844,202 @@ function fluidTable(rows) {
   return table;
 }
 
+// NeoMedQ 2025, NMedQ25.012-V6-R30 and NMedQ25.038-V4-R30.
+// Scope: empiric first doses for EOS, <72 h, no meningitis, PMA <45 weeks.
+// The following input limits are UI guardrails, not diagnostic criteria.
+function eosAge(weeks, days, hours) {
+  if (!Number.isInteger(hours) || hours < 0 || hours >= 72)
+    throw Error('กรอกอายุหลังคลอดเป็นชั่วโมงเต็ม 0–71 ชม. หากอายุครบ 72 ชม. แล้วให้ใช้แนวทางอื่น');
+  if (!Number.isInteger(weeks) || weeks < 22 || weeks > 42 || !Number.isInteger(days) || days < 0 || days > 6)
+    throw Error('กรอก GA แรกคลอด 22–42 สัปดาห์เต็ม และเศษวัน 0–6 วัน');
+  const total = weeks * 7 + days + Math.floor(hours / 24);
+  return {pmaWeeks:Math.floor(total / 7), pmaDays:total % 7};
+}
+function eosDose({grams,hours,weeks,days,first,safe}={}) {
+  if (!Number.isInteger(grams) || grams < 200 || grams > 6500)
+    throw Error('กรอกน้ำหนักเป็นกรัมเต็ม 200–6500 กรัม เช่น 3.2 kg ให้กรอก 3200');
+  const {pmaWeeks,pmaDays} = eosAge(weeks, days, hours);
+  if (first !== true)
+    throw Error('ใช้เฉพาะครั้งแรกหลังเลือกสูตรยานี้แล้ว และไม่สงสัยเยื่อหุ้มสมองอักเสบ หากได้รับยาแล้วให้ทบทวนกับทีมทารกแรกเกิด');
+  if (safe !== true)
+    throw Error('ตรวจน้ำหนัก ข้อห้าม และปัจจัยเสี่ยงก่อนคำนวณ หากมีข้อยกเว้นให้ปรึกษาทีมทารกแรกเกิดทันที');
+  // Compute in integer grams before division so that 1 g precision is retained.
+  return {pmaWeeks, pmaDays, ampMg:grams*50/1000, gentMg:grams*5/1000,
+    ampInterval:12, gentInterval:pmaWeeks < 30 ? 48 : pmaWeeks < 35 ? 36 : 24};
+}
+function eosUpdate() {
+  const grams=num('eGrams');
+  let preview=Number.isInteger(grams) && grams >= 200 && grams <= 6500 ? (grams/1000)+' kg · ' : '';
+  try {
+    const age=eosAge(num('eWeeks'),num('eDays'),num('eHours'));
+    preview+='PMA '+age.pmaWeeks+' สัปดาห์ '+age.pmaDays+' วัน ณ เวลาคำนวณ';
+  } catch {
+    preview+='PMA = GA แรกคลอด + อายุหลังคลอด · กรอก 0 ถ้ายังไม่ครบ 1 ชั่วโมง หรือไม่มีเศษวัน';
+  }
+  txt('ePreview',preview);
+}
+function eosResult() {
+  const grams=num('eGrams'), hours=num('eHours'), weeks=num('eWeeks'), days=num('eDays');
+  const r=eosDose({grams,hours,weeks,days,first:el('eFirst').checked,safe:el('eSafe').checked});
+  return {lines:[
+    ['minor','EOS · ขนาด IV ครั้งแรกตาม NeoMedQ · '+grams+' g ('+grams/1000+' kg)'],
+    ['','GA '+weeks+'+'+days+' · อายุ '+hours+' ชม. · PMA '+r.pmaWeeks+'+'+r.pmaDays+' สัปดาห์'],
+    ['primary','Ampicillin '+r.ampMg+' mg IV'],
+    ['minor','50 mg/kg/ครั้ง'],
+    ['primary','Gentamicin '+r.gentMg+' mg IV'],
+    ['minor','5 mg/kg/ครั้ง'],
+    ['warning','ให้ยาแยกกัน ห้ามผสม ตรวจหน่วยและขนาดที่เตรียมได้กับเภสัชกรก่อนให้ยา'],
+    ['','ช่วงห่างอ้างอิง ณ PMA ปัจจุบัน · Ampicillin '+r.ampInterval+' ชม. · Gentamicin '+r.gentInterval+' ชม.'],
+    ['warning','ห้ามให้ซ้ำอัตโนมัติ ทบทวนอาการ ผลเพาะเชื้อ PMA ปัสสาวะและการทำงานของไตก่อนให้ต่อ ติดตามระดับ gentamicin ตามแนวทางหน่วยงาน']
+  ]};
+}
+
+// Queensland Health NeoMedQ NMedQ26.062-V3-R31 pp. 1–3. Initial IV seizure load only.
+// Birthweight selects the band. Verified neonatal dosing weight determines mg.
+function neoDose({days,birthG,weightG,first,safe}={}) {
+  if(!Number.isInteger(days)||days<0||days>=28) throw Error('ระบุอายุหลังคลอดเป็นวันเต็ม 0–27 วัน ถ้ายังไม่ครบ 24 ชม. ให้กรอก 0');
+  // UI scope and transcription checks, not clinical cutoffs.
+  if(![birthG,weightG].every(g=>Number.isInteger(g)&&g>=300&&g<=7000)) throw Error('ตรวจน้ำหนักทั้งสองช่อง รุ่นนี้รับจำนวนเต็ม 300–7000 กรัม');
+  if(weightG>=2*birthG||birthG>=2*weightG) throw Error('น้ำหนักสองช่องต่างกันตั้งแต่สองเท่า ตรวจข้อมูลกับทีมทารกแรกเกิดก่อนใช้ยา');
+  if(first!==true) throw Error('ตรวจข้อบ่งใช้และยาที่ได้รับก่อน หากได้รับยากันชักแล้ว สงสัย channelopathy หรือข้อมูลไม่ครบ ให้ปรึกษาทีมทารกแรกเกิด');
+  if(safe!==true) throw Error('ตรวจข้อจำกัด ยาร่วม และความพร้อมในการเฝ้าระวังและช่วยหายใจก่อนให้ยา');
+  const mgKg=birthG<1500?10:20;
+  return {mgKg,mg:weightG*mgKg/1000,minutes:20};
+}
+function neoResult(){
+  const days=num('neoAge'),birthG=num('neoBirth'),weightG=num('neoWeight');
+  const r=neoDose({days,birthG,weightG,first:el('neoFirst').checked,safe:el('neoSafe').checked});
+  return {lines:[
+    ['minor','Neonatal seizures · NeoMedQ 2026 · อายุ '+days+' วัน · น้ำหนักแรกเกิด '+birthG+' g'],
+    ['primary','Phenobarbital '+r.mg+' mg IV หยดนาน '+r.minutes+' นาที ครั้งแรกเท่านั้น'],
+    ['','คำนวณจาก '+r.mgKg+' mg/kg × '+(weightG/1000)+' kg · ใช้ syringe pump ไม่เกิน 1 mg/kg/min ห้าม IV push'],
+    ['warning','เฝ้าระวังการกดหายใจและความดันตก ติดตาม ECG, RR, SpO₂ และ BP อย่างใกล้ชิด พร้อมช่วยหายใจ'],
+    ['','ประเมินซ้ำร่วมกับ EEG หากยังชักให้ปรึกษาทีมทารกแรกเกิดทันที ห้ามใช้ผลนี้คำนวณยาซ้ำ']
+  ]};
+}
+
+// A single IV second-line load. Age bands and weight limits scope this UI.
+// RCUK PLS 2025 below age 2. ESETT (PMC7241415, Methods) from age 2.
+function seizureBounds(age) {
+  if(age==='infant') return [1,25];
+  if(age==='child') return [5,200];
+  if(age==='adult') return [20,350];
+  throw Error('เลือกช่วงอายุผู้ป่วย พ้นระยะแรกเกิดและอายุอย่างน้อย 28 วัน');
+}
+function seizureDose({age,weight,drug,mgKg,status,safe}={}) {
+  const [lo,hi]=seizureBounds(age);
+  if(!Number.isFinite(weight) || weight<lo || weight>hi || Number(weight.toFixed(3))!==weight)
+    throw Error('ตรวจน้ำหนักและหน่วย รุ่นนี้รับ '+lo+'–'+hi+' kg สำหรับช่วงอายุนี้ ทศนิยมไม่เกิน 3 ตำแหน่ง');
+  if(!['lev','fos','vpa'].includes(drug)) throw Error('เลือกยาลำดับสองเพียงชนิดเดียว');
+  const infant=age==='infant';
+  if(infant) {
+    if(drug!=='lev') throw Error('เด็กอายุต่ำกว่า 2 ปี รุ่นนี้รองรับเฉพาะ levetiracetam ตาม RCUK');
+    if(![40,60].includes(mgKg)) throw Error('เลือกขนาด levetiracetam ตามแนวทาง รพ.');
+  } else if(mgKg!=null) throw Error('ตรวจช่วงอายุและแนวทางที่ใช้คำนวณอีกครั้ง');
+  if(status!==true) throw Error('ยืนยันว่าผู้ป่วยยังชักหลังได้ benzodiazepine อย่างเพียงพอ และยังไม่ได้ยาลำดับสองในครั้งนี้');
+  if(safe!==true) throw Error('ทบทวนข้อจำกัด ข้อห้ามใช้ยา และแนวทาง รพ. ก่อนคำนวณ');
+  const [perKg,max,unit]={
+    lev:[infant?mgKg:60,4500,'mg'],
+    fos:[20,1500,'mg PE'],
+    vpa:[40,3000,'mg']
+  }[drug];
+  // Whole grams avoid binary rounding artefacts without rounding up a dose.
+  const full=Math.round(weight*1000)*perKg/1000;
+  return {dose:Math.min(full,max),unit,mgKg:perKg,max,minutes:infant?5:10,capped:full>max};
+}
+function seizureUpdate() {
+  const age=value('szAge'), infant=age==='infant', meds=el('szDrug');
+  if(meds.dataset.age!==age) {
+    meds.dataset.age=age;
+    meds.value=el('szMgKg').value=el('szKg').value='';
+    el('szSafe').checked=el('szStatus').checked=false;
+  }
+  el('szKg').placeholder=age?seizureBounds(age).join('–'):'kg';
+  meds.disabled=el('szKg').disabled=!age;
+  meds.options[0].textContent=age?'เลือกยา':'เลือกอายุก่อน';
+  for(const id of ['szFos','szVpa']) el(id).disabled=el(id).hidden=infant;
+  const drug=value('szDrug');
+  el('szYoung').hidden=!infant;
+  el('szRate').hidden=el('szMgKg').disabled=!infant || drug!=='lev';
+  if(el('szMgKg').disabled) el('szMgKg').value='';
+  txt('szBenzo',infant?'ครบ 2 ครั้งตามขนาดที่กำหนด':'ครบขนาดตามแนวทาง');
+  const guide=infant?'RCUK PLS 2025 · หยด IV 5 นาที':'ESETT · หยด IV 10 นาที';
+  txt('szGuide',age?guide+' · ตรวจแนวทาง รพ. ก่อนใช้ ขนาดและอัตราอาจต่างจากฉลากยาและแนวทางไทย':'');
+  const review={
+    lev:'ตรวจประวัติแพ้ levetiracetam และทบทวนขนาดเดิมหากใช้อยู่',
+    fos:'ยืนยันว่าเป็น fosphenytoin (mg PE) ไม่มีประวัติแพ้ hydantoin หรือตับอักเสบจากยานี้หรือ phenytoin ไม่มี sinus bradycardia, SA block, AV block ระดับ 2–3 หรือ Adams–Stokes และไม่ได้ใช้ delavirdine',
+    vpa:'ไม่มีโอกาสตั้งครรภ์ โรคหรือข้อสงสัย POLG/mitochondrial disease หรือ urea cycle disorder ไม่ได้ใช้ carbapenem และตรวจความเสี่ยงเลือดออกกับเกล็ดเลือดแล้ว'
+  };
+  txt('szReview',review[drug]||'');
+}
+function seizureResult(){
+  const age=value('szAge'), weight=num('szKg'), drug=value('szDrug');
+  const r=seizureDose({age,weight,drug,mgKg:age==='infant'?num('szMgKg'):null,
+    status:el('szStatus').checked,safe:el('szSafe').checked});
+  const name={lev:'Levetiracetam',fos:'Fosphenytoin',vpa:'Valproate'}[drug];
+  const protocol=age==='infant'?'RCUK PLS 2025':'ESETT';
+  const lines=[
+    ['minor','Convulsive status · ยาลำดับสอง · '+protocol+' · '+selected('szAge')+' · '+weight+' kg'],
+    ['primary',name+' '+r.dose+' '+r.unit+' IV ครั้งเดียว'],
+    ['','หยดนาน '+r.minutes+' นาที · '+r.mgKg+' '+r.unit+'/kg · '+(r.capped?'จำกัดที่ ':'สูงสุด ')+r.max+' '+r.unit]
+  ];
+  if(drug==='fos') {
+    const limit=age==='child'?'2 mg PE/kg/min หรือ 150 mg PE/min ใช้ค่าที่ต่ำกว่า':'150 mg PE/min';
+    lines.push(['warning','ใช้เฉพาะ fosphenytoin หน่วย phenytoin equivalents (PE) ห้ามใช้อัตรานี้กับ phenytoin IV'],
+      ['','อัตราไม่เกิน '+limit+' · ติดตาม ECG ความดันและการหายใจตลอดการให้ยาและต่ออีกอย่างน้อย 20 นาที']);
+  }
+  if(drug==='vpa') lines.push(['warning','ตรวจหน่วยเทียบเท่ากรดวาลโปรอิกและทบทวนความเสี่ยงต่อตับ เกล็ดเลือดต่ำ และ hyperammonemia']);
+  lines.push(['warning','ตรวจขนาดและเวลาหยดกับแนวทาง รพ. เฝ้าระวังการหายใจและการไหลเวียน หากยังชักให้เรียกทีมวิกฤตและประสาทวิทยาทันที ห้ามใช้ผลนี้โหลดซ้ำ']);
+  return {lines};
+}
+
+// Thai CPG 2564 Table 25. One administration at a time. No interchange of routes or agents.
+// Age and weight boundaries are conservative application limits, not contraindications.
+function diazepamDose({age,kg,prior,minutes,firstMg,status,safe,volume}={}){
+  if(prior==='two') throw Error('ได้รับ benzodiazepine แล้วอย่างน้อย 2 ครั้ง งดคำนวณซ้ำ หากยังชักให้เร่งประเมินยาขั้นที่สองและการช่วยหายใจ');
+  if(['other','unknown'].includes(prior)) throw Error('งดคำนวณซ้ำ ทบทวนยาที่ได้รับทุกทางกับทีมกู้ชีพทันที');
+  if(age!=='child' && age!=='adult') throw Error('ช่วงอายุที่รองรับคือ 3 เดือนถึง 64 ปี กลุ่มอื่นต้องใช้แนวทางเฉพาะ');
+  const child=age==='child';
+  if(!Number.isFinite(kg) || kg<(child?2:20) || kg>(child?180:350) || Math.round(kg*10)/10!==kg)
+    throw Error('กรอกน้ำหนักจริงเป็น kg ทศนิยมไม่เกิน 1 ตำแหน่ง รุ่นนี้รับ '+(child?'2–180':'20–350')+' kg');
+  if(prior!=='none' && prior!=='one') throw Error('ระบุจำนวนครั้งที่ได้รับ benzodiazepine รวมยาก่อนถึง รพ.');
+  // Use integral thousandths of a milligram for weights in 0.1 kg increments.
+  const mg=Math.min(10000,Math.round(kg*10)*(child?30:15))/1000;
+  if(prior==='one'){
+    if(!Number.isFinite(minutes)||minutes<5||minutes>10) throw Error('นอกช่วงประเมินให้ซ้ำ 5–10 นาที หรือยังไม่ได้ระบุเวลา ให้ทีมกู้ชีพประเมินทันทีและเตรียมยาขั้นที่สอง');
+    if(firstMg!==mg) throw Error('ขนาดครั้งแรกไม่ตรงกับสูตรนี้หรือยังไม่ได้กรอก งดคำนวณซ้ำ ให้ทีมกู้ชีพตรวจขนาดที่ได้รับจริงทันที');
+  }
+  if(status!==true) throw Error('ตรวจว่ายังชักเข้าเกณฑ์และทบทวนยาที่ได้รับทั้งหมดแล้ว หากชักหยุดแล้วไม่ใช้สูตรนี้');
+  if(safe!==true) throw Error('ตรวจข้อห้ามใช้และความพร้อมในการช่วยหายใจและติดตามสัญญาณชีพก่อนคำนวณ');
+  return {mg,ml:volume===true?Math.round(mg*1000)/5000:null,number:prior==='one'?2:1,mgKg:child?0.3:0.15,
+          rate:child?'ต่ำกว่า 2 mg/min':'2–5 mg/min'};
+}
+function diazepamUpdate(){
+  const age=value('dzAge'),prev=value('dzPrior');
+  const excluded=['baby','older'].includes(age);
+  el('dzBaby').hidden=age!=='baby';
+  el('dzOld').hidden=age!=='older';
+  el('dzRepeat').hidden=excluded||prev!=='one';
+  el('dzEscalate').hidden=excluded||prev!=='two';
+  el('dzReview').hidden=excluded||!['other','unknown'].includes(prev);
+  el('dzChecks').hidden=excluded||['two','other','unknown'].includes(prev);
+}
+function diazepamResult(){
+  const age=value('dzAge'),kg=num('dzKg'),minutes=num('dzMinutes');
+  const r=diazepamDose({age,kg,prior:value('dzPrior'),minutes,firstMg:num('dzFirstMg'),
+    status:el('dzStatus').checked,safe:el('dzSafe').checked,volume:el('dzVolume').checked});
+  const lines=[
+    ['minor','Convulsive status · CPG ไทย 2564 ตาราง 25 · '+selected('dzAge')+' · '+kg+' kg'],
+    ['primary','Diazepam '+r.mg+' mg IV · ครั้งที่ '+r.number],
+    ['','ฉีดช้า ๆ ด้วยอัตรา'+r.rate+' · '+r.mgKg+' mg/kg สูงสุด 10 mg/ครั้ง']
+  ];
+  if(r.ml!==null) lines.push(['','ปริมาตรตามสูตร '+r.ml+' mL เฉพาะ 5 mg/mL ตรวจฉลากและการปัดก่อนให้']);
+  lines.push(['warning','เฝ้าระวังหยุดหายใจและความดันตก ติดตาม ECG, SpO₂, RR และ BP พร้อมช่วยหายใจทันที']);
+  if(r.number===2) lines.push(['warning','ครั้งที่สองและสุดท้ายตามแนวทางนี้ · หลังครั้งแรก '+minutes+' นาที หากยังชักให้เร่งใช้แนวทางยาขั้นที่สองทันที']);
+  else lines.push(['','ประเมินซ้ำที่ 5 นาที เตรียมยาขั้นที่สอง ถ้าหยุดชักแล้วไม่ให้ซ้ำ นับ benzodiazepine ทุกทางรวมไม่เกิน 2 ครั้ง']);
+  return {lines};
+}
+
 const el=id=>document.getElementById(id);
 const value=id=>el(id).value;
 const form=el('calc');
@@ -733,7 +1088,7 @@ function drawFields() {
   txt('useStored',last?'ใช้ CrCl ล่าสุด '+crText(last.crcl)+' mL/min':'ใช้ CrCl ล่าสุด');
   el('source').hidden=locked.has('tazo');
   txt('source','ใช้ค่า CrCl โดยตรง ห้ามกรอก eGFR ที่ปรับต่อ 1.73 m²');
-  vanUpdate();acsUpdate();
+  vanUpdate();acsUpdate();eosUpdate();seizureUpdate();diazepamUpdate();
 }
 function linkRenal(name) {
   if(!last || !Object.hasOwn(fields,name))return;
@@ -749,20 +1104,25 @@ function linkRenal(name) {
   hideResult();
   drawFields();
 }
+function groupOf(which){
+  if(!which || which==='tools') return '';
+  if(['vanco','tazo','acs','crcl'].includes(which)) return 'adult';
+  return which;
+}
 function changePage(){
   const hash=location.hash.slice(1).toLowerCase();
   const dest=panel(hash)?hash:'tools';
   if(page===dest)return;
   const previous=page;
-  const nextGroup=dest==='fluids'?'child':dest==='tools'?'': 'adult';
-  if(group && nextGroup && nextGroup!==group) resetAll();
+  const nextGroup=groupOf(dest);
+  if(group && nextGroup && nextGroup!==group || ['diazepam','eos','seizure','neo'].includes(previous)) resetAll();
   if(nextGroup) group=nextGroup;
   page=dest;
   hideResult();
   const menu=page==='tools';
   el('directory').hidden=el('listTitle').hidden=!menu;
   el('back').hidden=form.hidden=menu;
-  el('adultRow').hidden=menu||page==='fluids';
+  el('adultRow').hidden=nextGroup!=='adult';
   for(const section of panels){
     const on=section.dataset.page===page;
     section.hidden=!on;
@@ -772,7 +1132,7 @@ function changePage(){
   drawFields();
   if(previous) {
     window.scrollTo(0,0);
-    const target=menu?document.querySelector('#directory a[href="#'+previous+'"]'):panel(page).querySelector('h2');
+    const target=menu?document.querySelector('#directory a[href="#'+(previous==='neo'?'seizure':previous)+'"]'):panel(page).querySelector('h2');
     target?.focus({preventScroll:true});
   }
 }
@@ -780,7 +1140,7 @@ function resetAll(){
   discardRenal();
   form.reset();
   for(const box of document.querySelectorAll('details'))box.open=false;
-  group=page==='fluids'?'child':(page && page!=='tools'?'adult':'');
+  group=groupOf(page);
   hideResult();
   drawFields();
 }
@@ -838,8 +1198,8 @@ form.addEventListener('submit',event=>{
   hideResult();
   if(!panel(page))return;
   try{
-    if (page!=='fluids') isAdult();
-    const answer=({crcl:renalResult,vanco:vanResult,acs:acsResult,tazo:tazoResult,fluids:fluidResult})[page]();
+    if (groupOf(page)==='adult') isAdult();
+    const answer=({crcl:renalResult,vanco:vanResult,acs:acsResult,tazo:tazoResult,fluids:fluidResult,eos:eosResult,neo:neoResult,seizure:seizureResult,diazepam:diazepamResult})[page]();
     if(page==='crcl')last=answer.link;
     let tablePlaced=false;
     for(const [cls,line] of answer.lines){
@@ -860,6 +1220,12 @@ form.addEventListener('submit',event=>{
 function edit(event){
   const target=event.target,id=target.id;
   hideResult();
+  if(event.type==='input' && id==='dzAge'){
+    for(const key of ['dzKg','dzPrior','dzMinutes','dzFirstMg']) el(key).value='';
+  }
+  if(event.type==='input' && id==='dzPrior'){
+    el('dzMinutes').value=el('dzFirstMg').value='';
+  }
   if(id==='unit' && event.type==='change') {
     el('scr').value=''; txt('status','เปลี่ยนหน่วยแล้ว กรุณากรอก SCr ใหม่');
   }
@@ -881,8 +1247,8 @@ el('clear').onclick=()=>{
   resetAll();
   txt('status','ล้างข้อมูลทุกเครื่องมือแล้ว');
   if(page!=='tools'){
-    group=page==='fluids'?'child':'adult';
-    el(page==='fluids'?'pKg':'adult').focus();
+    const focusTarget=groupOf(page)==='adult'?el('adult'):panel(page).querySelector('input,select');
+    focusTarget?.focus();
   }
 };
 for (const b of document.querySelectorAll('[data-to]')) b.onclick=()=>{
